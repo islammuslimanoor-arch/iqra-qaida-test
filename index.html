@@ -48,6 +48,9 @@
     .stars-row { font-size: 36px; margin: 5px 0 10px; }
     @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes bounce { from { transform: translateY(0px); } to { transform: translateY(-12px); } }
+    .mini-meem { font-size: 16px; vertical-align: super; color: #d9480f; font-weight: bold; margin: 0 2px; }
+    .mini-noon { font-size: 16px; color: #0b5e36; font-weight: bold; margin: 0 2px; }
+    .mini-sakta { font-size: 13px; vertical-align: super; color: #1971c2; font-family: 'Noto Nastaliq Urdu', sans-serif; margin: 0 3px; }
   </style>
 </head>
 <body>
@@ -183,196 +186,21 @@
   }
 
     // Tamam Urdu 'ہ' ko asli Arabic do-aankhon wali 'ه' mein badalne ka function
-    function fixHaa(str) {
-    return str.replace(/[ہھ]/g, "ه");
+      function fixHaa(str) {
+    let s = str.replace(/[ہھ]/g, "ه");
+    // 1. Iqlab ka chota Meem (Noon sakin ya Tanween ke baad Ba aane par)
+    s = s.replace(/اَنْبِـُٔوْنِيْ ۢ/g, 'اَنْ<span class="mini-meem">م</span>بِـُٔوْنِيْ');
+    s = s.replace(/مِنْۢ بَعْدِ/g, 'مِنْ<span class="mini-meem">م</span> بَعْدِ');
+    s = s.replace(/مِنْۢ بَيْنِ/g, 'مِنْ<span class="mini-meem">م</span> بَيْنِ');
+    s = s.replace(/بِذَنْبِهِمْ ۢ/g, 'بِذَنْ<span class="mini-meem">م</span>بِهِمْ');
+    s = s.replace(/مَنْۢ بَخِلَ/g, 'مَنْ<span class="mini-meem">م</span> بَخِلَ');
+    s = s.replace(/اَمَدًا بَعِيْدًا ۢ/g, 'اَمَدًا<span class="mini-meem">م</span> بَعِيْدًا');
+    s = s.replace(/كِرَامٍ بَرَرَةٍ ۢ/g, 'كِرَامٍ<span class="mini-meem">م</span> بَرَرَةٍ');
+    s = s.replace(/سَمِيْعٌۢ بَصِيْرٌ/g, 'سَمِيْعٌ<span class="mini-meem">م</span> بَصِيْرٌ');
+    s = s.replace(/عَلِيْمٌۢ بِذَاتِ/g, 'عَلِيْمٌ<span class="mini-meem">م</span> بِذَاتِ');
+    // 2. Chota Noon-e-Qutni
+    s = s.replace(/ نِ /g, ' <span class="mini-noon">نِ</span> ');
+    // 3. Chota Sakta
+    s = s.replace(/ ۜ ([^ ]+) \(سكتة\)/g, '<span class="mini-sakta">سکتہ</span> $1');
+    return s;
   }
-
-  function playVictoryTune() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [523.25, 659.25, 783.99, 1046.50];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
-        gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.12);
-        osc.stop(ctx.currentTime + i * 0.12 + 0.35);
-      });
-    } catch (e) {}
-  }
-
-  const rSel = document.getElementById('readTakhtiSelect');
-  const chkBox = document.getElementById('checkboxContainer');
-
-  qaidaBook.forEach(t => {
-    rSel.add(new Option(`${t.title} (کل خانے: ${t.read.length})`, t.id));
-    let lbl = document.createElement('label');
-    lbl.className = 'chk-item';
-    lbl.innerHTML = `<input type="checkbox" value="${t.id}" onchange="updateSelectionCount()"> ${t.title} (${t.test.length} الفاظ)`;
-    chkBox.appendChild(lbl);
-  });
-
-  function switchTab(mode) {
-    document.getElementById('tabRead').classList.toggle('active', mode === 'read');
-    document.getElementById('tabTest').classList.toggle('active', mode === 'test');
-    document.getElementById('readSection').style.display = mode === 'read' ? 'block' : 'none';
-    document.getElementById('testSetupSection').style.display = mode === 'test' ? 'block' : 'none';
-    document.getElementById('testRunSection').style.display = 'none';
-    document.getElementById('resultSection').style.display = 'none';
-  }
-
-  // Har lafz ya jumle ki lambai dekh kar dabbe ko chota ya poori line ka banana
-  function renderReadGrid() {
-    const tObj = qaidaBook.find(x => x.id == rSel.value);
-    document.getElementById('readCountBadge').innerText = `کل الفاظ / مثالیں: ${tObj.read.length}`;
-    document.getElementById('readGrid').innerHTML = tObj.read.map(w => {
-      let cleanWord = fixHaa(w);
-      let plainLen = cleanWord.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "").length;
-      let cls = "grid-cell";
-      if (plainLen > 12 || cleanWord.split(" ").length >= 3) {
-        cls += " wide-full"; // Poora jumla ek hi line mein
-      } else if (plainLen > 6 || cleanWord.includes(" ")) {
-        cls += " wide-2";    // Do lafzon ki misal 2 dabbon mein
-      }
-      return `<div class="${cls}">${cleanWord}</div>`;
-    }).join("");
-  }
-  renderReadGrid();
-
-  function getSelectedTestWords() {
-    let combined = [];
-    document.querySelectorAll('#checkboxContainer input:checked').forEach(cb => {
-      const tObj = qaidaBook.find(x => x.id == cb.value);
-      if (tObj) combined = combined.concat(tObj.test);
-    });
-    return combined;
-  }
-
-  function enforceLimits() {
-    const total = getSelectedTestWords().length;
-    const sInp = document.getElementById('startWord');
-    const eInp = document.getElementById('endWord');
-    const cInp = document.getElementById('wordCount');
-
-    if (total === 0) { sInp.value = 0; eInp.value = 0; cInp.value = 0; return; }
-    if (parseInt(sInp.value) > total) sInp.value = total;
-    if (parseInt(sInp.value) < 1) sInp.value = 1;
-    if (parseInt(eInp.value) > total) eInp.value = total;
-    if (parseInt(eInp.value) < parseInt(sInp.value)) eInp.value = sInp.value;
-
-    let availableInRange = parseInt(eInp.value) - parseInt(sInp.value) + 1;
-    if (parseInt(cInp.value) > availableInRange) cInp.value = availableInRange;
-    if (parseInt(cInp.value) < 1) cInp.value = 1;
-  }
-
-  document.getElementById('startWord').addEventListener('change', enforceLimits);
-  document.getElementById('endWord').addEventListener('change', enforceLimits);
-  document.getElementById('wordCount').addEventListener('change', enforceLimits);
-
-  function updateSelectionCount() {
-    const total = getSelectedTestWords().length;
-    const sInp = document.getElementById('startWord');
-    const eInp = document.getElementById('endWord');
-    const cInp = document.getElementById('wordCount');
-
-    document.getElementById('totalSelectedInfo').innerText = `منتخب شدہ کل الفاظ: ${total}`;
-    sInp.max = total; eInp.max = total; cInp.max = total;
-    sInp.value = total > 0 ? 1 : 0;
-    eInp.value = total;
-    cInp.value = Math.min(10, total);
-  }
-
-  let testWords = [], currentIndex = 0, correctCount = 0, wrongWords = [];
-
-  function startTest() {
-    const allWords = getSelectedTestWords();
-    if (allWords.length === 0) { alert("براہِ کرم کم از کم ایک تختی پر ٹک (✔) لگائیں!"); return; }
-    enforceLimits();
-
-    let start = parseInt(document.getElementById('startWord').value);
-    let end = parseInt(document.getElementById('endWord').value);
-    let count = parseInt(document.getElementById('wordCount').value);
-
-    let sliced = allWords.slice(start - 1, end);
-    for (let i = sliced.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [sliced[i], sliced[j]] = [sliced[j], sliced[i]];
-    }
-
-    testWords = sliced.slice(0, count);
-    currentIndex = 0; correctCount = 0; wrongWords = [];
-    document.getElementById('testSetupSection').style.display = 'none';
-    document.getElementById('resultSection').style.display = 'none';
-    document.getElementById('testRunSection').style.display = 'block';
-    showCurrentWord();
-  }
-
-  function showCurrentWord() {
-    document.getElementById('progressText').innerText = `لفظ ${currentIndex + 1} / ${testWords.length}`;
-    let w = fixHaa(testWords[currentIndex]);
-    const disp = document.getElementById('currentWord');
-    disp.style.fontSize = w.length > 18 ? "36px" : (w.length > 10 ? "46px" : "60px");
-    disp.innerText = w;
-  }
-
-  function markWord(isCorrect) {
-    if (isCorrect) correctCount++;
-    else wrongWords.push(fixHaa(testWords[currentIndex]));
-    currentIndex++;
-    if (currentIndex < testWords.length) showCurrentWord();
-    else showResults();
-  }
-
-  function showResults() {
-    document.getElementById('testRunSection').style.display = 'none';
-    document.getElementById('resultSection').style.display = 'block';
-    playVictoryTune();
-
-    const pct = Math.round((correctCount / testWords.length) * 100);
-    let emoji = "🏆", grade = "EXCELLENT!", urduMsg = "ماشاءاللہ! کمال کر دیا!", stars = "⭐⭐⭐";
-    if (pct < 90 && pct >= 70) {
-      emoji = "🥳"; grade = "WELL DONE!"; urduMsg = "شاباش! بہت خوب پڑھا!"; stars = "⭐⭐";
-    } else if (pct < 70 && pct >= 50) {
-      emoji = "😊"; grade = "GOOD JOB!"; urduMsg = "اچھا پڑھا! مزید محنت کریں!"; stars = "⭐";
-    } else if (pct < 50) {
-      emoji = "🌟"; grade = "KEEP TRYING!"; urduMsg = "کوئی بات نہیں، دوبارہ مشق کریں!"; stars = "✨";
-    }
-
-    let overlay = document.getElementById('kidsPopup');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'kidsPopup';
-      overlay.className = 'popup-overlay';
-      document.body.appendChild(overlay);
-    }
-    overlay.innerHTML = `
-      <div class="popup-card">
-        <div class="cartoon-emoji">${emoji}</div>
-        <div class="grade-title">${grade}</div>
-        <div class="stars-row">${stars}</div>
-        <div style="font-size:18px; font-weight:bold; color:#198754; margin-bottom:8px;">${urduMsg}</div>
-        <div style="font-size:16px; font-weight:bold; color:#333; margin-bottom:15px;">صحیح: ${correctCount} / ${testWords.length}</div>
-        <button class="btn-green action" onclick="document.getElementById('kidsPopup').style.display='none'">🎉 رزلٹ دیکھیں</button>
-      </div>
-    `;
-    overlay.style.display = 'flex';
-
-    document.getElementById('scoreSummary').innerText = `کل الفاظ: ${testWords.length} | صحیح: ${correctCount} | غلط: ${wrongWords.length}`;
-    document.getElementById('mistakesList').innerHTML = wrongWords.length > 0
-      ? "غلط پڑھے گئے الفاظ:<br>" + wrongWords.join(" ، ")
-      : "<span style='color:#198754;'>ماشاءاللہ! تمام الفاظ بالکل صحیح پڑھے! 🎉</span>";
-  }
-
-  function resetToSetup() {
-    document.getElementById('testRunSection').style.display = 'none';
-    document.getElementById('resultSection').style.display = 'none';
-    document.getElementById('testSetupSection').style.display = 'block';
-  }
-</script>
-</body>
-</html>
