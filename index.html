@@ -33,7 +33,6 @@
     .btn-green { background: linear-gradient(135deg, #198754 0%, #20c997 100%); color: white; border: none; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 12px rgba(25,135,84,0.3); }
     .btn-blue { background: linear-gradient(135deg, #0d6efd 0%, #3b82f6 100%); color: white; border: none; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 12px rgba(13,110,253,0.3); }
     .btn-red { background: linear-gradient(135deg, #dc3545 0%, #f03e3e 100%); color: white; border: none; font-weight: bold; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(220,53,69,0.25); }
-    /* Smart Grid: Chote lafz 4 dabbon mein aur bare jumle poori ek line mein */
     .grid-read { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
     .grid-cell { font-family: 'Amiri Quran', 'Scheherazade New', serif; background: linear-gradient(180deg, #ffffff 0%, #fff9db 100%); border: 1.5px solid #ffd43b; border-radius: 14px; padding: 14px 8px; font-size: 32px; color: #111; line-height: 1.8; box-shadow: 0 3px 6px rgba(0,0,0,0.04); display: flex; align-items: center; justify-content: center; }
     .grid-cell.wide-2 { grid-column: span 2; font-size: 29px; }
@@ -41,6 +40,9 @@
     .word-display { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 56px; color: #111; padding: 30px 15px; background: linear-gradient(180deg, #fffdf5 0%, #fff3bf 100%); border: 2.5px dashed #f59f00; border-radius: 20px; margin: 15px 0; min-height: 120px; display: flex; align-items: center; justify-content: center; line-height: 1.8; box-shadow: inset 0 2px 8px rgba(245,159,0,0.1); }
     #mistakesList { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 28px !important; line-height: 2; background: #fff5f5; padding: 12px; border-radius: 12px; border: 1px solid #ffc9c9; }
     .badge { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; padding: 5px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .mini-meem { font-size: 16px; vertical-align: super; color: #d9480f; font-weight: bold; margin: 0 2px; }
+    .mini-noon { font-size: 16px; color: #0b5e36; font-weight: bold; margin: 0 2px; }
+    .mini-sakta { font-size: 13px; vertical-align: super; color: #1971c2; font-family: 'Noto Nastaliq Urdu', sans-serif; margin: 0 3px; }
     .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 999; padding: 15px; box-sizing: border-box; }
     .popup-card { background: linear-gradient(135deg, #fff9db 0%, #ffffff 100%); border: 4px solid #fcc419; border-radius: 24px; padding: 25px 20px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: popIn 0.4s ease-out; }
     .cartoon-emoji { font-size: 75px; display: inline-block; animation: bounce 0.8s infinite alternate; }
@@ -48,54 +50,36 @@
     .stars-row { font-size: 36px; margin: 5px 0 10px; }
     @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes bounce { from { transform: translateY(0px); } to { transform: translateY(-12px); } }
-    .mini-meem { font-size: 16px; vertical-align: super; color: #d9480f; font-weight: bold; margin: 0 2px; }
-    .mini-noon { font-size: 16px; color: #0b5e36; font-weight: bold; margin: 0 2px; }
-    .mini-sakta { font-size: 13px; vertical-align: super; color: #1971c2; font-family: 'Noto Nastaliq Urdu', sans-serif; margin: 0 3px; }
   </style>
 </head>
-<body>
 <body>
 <div class="header-banner">
   <h2>📖 اقراء قاعدہ</h2>
   <p>مولانا مفتی قاری محمد ہاشم • پڑھائی اور بچوں کا ٹیسٹ</p>
 </div>
 <div class="container">
-  <h2>📖 اقراء قاعدہ </h2>
-
   <div class="tabs">
     <button id="tabRead" class="tab-btn active" onclick="switchTab('read')">📖 پورا قاعدہ پڑھیں</button>
     <button id="tabTest" class="tab-btn" onclick="switchTab('test')">📝 بچوں کا ٹیسٹ لیں</button>
   </div>
-
   <div id="readSection" class="card">
     <label>تختی منتخب کریں (1 تا 20):</label>
     <select id="readTakhtiSelect" onchange="renderReadGrid()"></select>
     <div id="readCountBadge" class="badge" style="margin-top:5px;"></div>
     <div id="readGrid" class="grid-read"></div>
   </div>
-
   <div id="testSetupSection" class="card" style="display:none;">
     <label>1. جن تختیوں کا ٹیسٹ لینا ہے ان پر ٹک (✔) لگائیں:</label>
     <div id="checkboxContainer" class="chk-list"></div>
     <div id="totalSelectedInfo" class="badge" style="margin-bottom:10px;">منتخب شدہ کل الفاظ: 0</div>
-
     <div class="row">
-      <div>
-        <label>2. کہاں سے (Start):</label>
-        <input type="number" id="startWord" min="1" value="1">
-      </div>
-      <div>
-        <label>کہاں تک (End):</label>
-        <input type="number" id="endWord" min="1" value="10">
-      </div>
+      <div><label>2. کہاں سے (Start):</label><input type="number" id="startWord" min="1" value="1"></div>
+      <div><label>کہاں تک (End):</label><input type="number" id="endWord" min="1" value="10"></div>
     </div>
-
     <label>3. ٹیسٹ میں کتنے الفاظ پوچھنے ہیں؟</label>
     <input type="number" id="wordCount" min="1" value="10">
-
     <button class="btn-green action" onclick="startTest()">🔀 الفاظ آگے پیچھے کر کے ٹیسٹ شروع کریں</button>
   </div>
-
   <div id="testRunSection" class="card" style="display:none;">
     <div class="badge" id="progressText">لفظ 1 / 10</div>
     <div class="word-display" id="currentWord">ا</div>
@@ -105,7 +89,6 @@
     </div>
     <button style="background:#6c757d; color:white; border:none;" class="action" onclick="resetToSetup()">🔙 واپس تختیوں کے انتخاب پر جائیں</button>
   </div>
-
   <div id="resultSection" class="card" style="display:none;">
     <h3 style="color:#198754;">🎉 ٹیسٹ مکمل ہو گیا!</h3>
     <p id="scoreSummary" style="font-size:18px; font-weight:bold;"></p>
@@ -136,40 +119,47 @@
     { id: 18, title: "تختی نمبر ۱۸: تشدید", read: ["اَبَّ","اَتَّ","اَثَّ","اَجَّ","اَحَّ","اَخَّ","اَدَّ","اَذَّ","اَرَّ","اَزَّ","اَسَّ","اَشَّ","اَصَّ","اَضَّ","اَطَّ","اَظَّ","اَعَّ","اَغَّ","اَفَّ","اَقَّ","اَکَّ","اَلَّ","اَمَّ","اَنَّ","اَوَّ","اَہَّ","اَءَّ","اَیَّ","صَدَّقَ","قَدَّرَ","کَذَّبَ","عَلَّمَ","حُصِّلَ","عَدَّدَ","مُدَّتْ","حُقَّتْ","خَفَّتْ","یَسِّرْ","تَبَّتْ","تَقَبَّلْ","تَبَّ","صَبَّ","ظَنَّ","ثُمَّ","مِمَّ","ہُنَّ","عِلِّیُّوْنَ","عِلِّیِّیْنَ","اِنَّ الَّذِیْنَ","اِلَّا الَّذِیْنَ","یَزَّکّٰی","یَذَّکَّرُ","حَتّٰی","لَشَتّٰی","صَلّٰی","تَوَلّٰی","تَجَلّٰی","وَالضُّحٰی","عَدُوٌّ","مُسْتَمِرٌّ","عَرَبِیٌّ","سَامِرِیٌّ","فِی الْیَمِّ","فَطَلَّ"], test: ["صَدَّقَ","قَدَّرَ","کَذَّبَ","عَلَّمَ","حُصِّلَ","عَدَّدَ","مُدَّتْ","حُقَّتْ","خَفَّتْ","یَسِّرْ","تَبَّتْ","تَقَبَّلْ","تَبَّ","صَبَّ","ظَنَّ","ثُمَّ","مِمَّ","ہُنَّ","عِلِّیُّوْنَ","عِلِّیِّیْنَ","اِنَّ الَّذِیْنَ","اِلَّا الَّذِیْنَ","یَزَّکّٰی","یَذَّکَّرُ","حَتّٰی","لَشَتّٰی","صَلّٰی","تَوَلّٰی","تَجَلّٰی","وَالضُّحٰی","عَدُوٌّ","مُسْتَمِرٌّ","عَرَبِیٌّ","سَامِرِیٌّ","فِی الْیَمِّ","فَطَلَّ"] },
     { id: 19, title: "تختی نمبر ۱۹: مدّات و مقطعات", read: ["اُوْذِیْنَا","اٖلٰفِ","وُرِیَ","عَطَاءً","غُثَاءً","نِسَاءً","اَدَاءً","سَوَاءً","جَزَاءً","جَآءَ","سِیْٓءَ","یُضِیْٓءُ","بَرِیْٓءٌ","خَطِیْٓـَٔتُہٗ","سُوْٓءٍ","بِمَآ اُنْزِلَ","قَالُوْٓا اٰمَنَّا","بَنِیْٓ اٰدَمَ","یٰٓاٰدَمُ","یٰٓاَیُّہَا الَّذِیْنَ اٰمَنُوْا","اُولٰٓئِکَ","مَلٰٓئِکَةُ","اٰلْـٰٔنَ","اٰمِّیْنَ","وَالصّٰٓفّٰتِ","وَلَا تَحٰٓضُّوْنَ","صَوَآفَّ","غَیْرَ مُضَآرٍّ","وَلَا جَآنٌّ","لَضَآلُّوْنَ","ظَآنِّیْنَ","وَلَا الضَّآلِّیْنَ","لَآ اِلٰہَ اِلَّا اَنْتَ","ہٰٓؤُلَآءِ","فَاِذَا جَآءَتِ الصَّآخَّةُ","ہَنِیْٓـًٔا مَّرِیْٓـًٔا","اَتُحَآجُّوْٓنِّیْ","فَاِذَا جَآءَتِ الطَّآمَّةُ الْکُبْرٰی","الٓمّٓ","الٓمّٓصٓ","الٓرٰ","الٓمّٓرٰ","کٓہٰیٰعٓصٓ","طٰہٰ","طٰسٓمّٓ","طٰسٓ","یٰسٓ","صٓ","حٰمٓ","حٰمٓ عٓسٓقٓ","قٓ","نٓ"], test: ["اُوْذِیْنَا","اٖلٰفِ","وُرِیَ","عَطَاءً","غُثَاءً","نِسَاءً","اَدَاءً","سَوَاءً","جَزَاءً","جَآءَ","سِیْٓءَ","یُضِیْٓءُ","بَرِیْٓءٌ","خَطِیْٓـَٔتُہٗ","سُوْٓءٍ","بِمَآ اُنْزِلَ","قَالُوْٓا اٰمَنَّا","بَنِیْٓ اٰدَمَ","یٰٓاٰدَمُ","یٰٓاَیُّہَا الَّذِیْنَ اٰمَنُوْا","اُولٰٓئِکَ","مَلٰٓئِکَةُ","اٰلْـٰٔنَ","اٰمِّیْنَ","وَالصّٰٓفّٰتِ","وَلَا تَحٰٓضُّوْنَ","صَوَآفَّ","غَیْرَ مُضَآرٍّ","وَلَا جَآنٌّ","لَضَآلُّوْنَ","ظَآنِّیْنَ","وَلَا الضَّآلِّیْنَ","لَآ اِلٰہَ اِلَّا اَنْتَ","ہٰٓؤُلَآءِ","فَاِذَا جَآءَتِ الصَّآخَّةُ","ہَنِیْٓـًٔا مَّرِیْٓـًٔا","اَتُحَآجُّوْٓنِّیْ","فَاِذَا جَآءَتِ الطَّآمَّةُ الْکُبْرٰی","الٓمّٓ","الٓمّٓصٓ","الٓرٰ","الٓمّٓرٰ","کٓہٰیٰعٓصٓ","طٰہٰ","طٰسٓمّٓ","طٰسٓ","یٰسٓ","صٓ","حٰمٓ","حٰمٓ عٓسٓقٓ","قٓ","نٓ"] },
     { id: 20, title: "تختی نمبر ۲۰: مشقِ متفرق", read: [
-      "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيْمِ", "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "اَللّٰهُمَّ", "قَالُوا اللّٰهُمَّ", "مِنَ اللّٰهِ", "تَاللّٰهِ", "بِاللّٰهِ", "لِلّٰهِ", "عَلَّمَ الْاِنْسَانَ", "وَالَّيْلِ", "زُلْزِلَتِ الْاَرْضُ زِلْزَالَهَا",
-      "عَمَّ", "ثُمَّ", "اُمَّةٍ", "مُسَمًّى", "فِي الْيَمِّ", "مُزَّمِّلٌ", "فَلَمَّا", "لَكُمْ مِنْهُ", "وَهُمْ مُهْتَدُوْنَ", "وَلَكُمْ مَّا", "اِلَيْكُمْ مُّرْسَلُوْنَ", "يَعْتَصِمْ بِاللّٰهِ", "تَرْمِيْهِمْ بِحِجَارَةٍ", "كَفَرْتُمْ بِهٖ", "فَدَمْدَمَ", "اَلَمْ نَشْرَحْ",
-      "يَنْـَٔوْنَ", "مَنْ اٰمَنَ", "يَنْهَوْنَ", "مَنْ هَاجَرَ", "اَنْعَمْتَ", "مِنْ عَلَقٍ", "وَاَنْحَرْ", "مَنْ حَرَّمَ", "فَسَيُنْغِضُوْنَ", "مِنْ غَيْرِكُمْ", "وَالْمُنْخَنِقَةُ", "لِمَنْ خَشِيَ",
-      "وَجَنّٰتٍ اَلْفَافًا", "جُرُفٍ هَارٍ", "وَسَلٰمٌ عَلَى الْمُرْسَلِيْنَ", "نَارًا حَامِيَةً", "اَجْرٌ غَيْرُ مَمْنُوْنٍ", "نَخْلٍ خَاوِيَةٍ", "مِنْ لَّدُنْهُ", "مَنْ رَّحِمَ", "مِنْ رَّبِّكُمْ", "مَالًا لُّبَدًا", "جَنّٰتٍ لَّهُمْ", "زَبَدًا رَّابِيًا", "فِيْ عِيْشَةٍ رَّاضِيَةٍ",
-      "اِنْ يَّنْصُرْكُمْ", "وَاِنْ يُّرِيْدُوْا", "اَفَمَنْ وَّعَدْنَا", "مِنْ وَّالٍ", "خَيْرًا يَّرَهٗ", "شَرًّا يَّرَهٗ", "اِلٰهٌ وَّاحِدٌ", "مَالٌ وَّلَا بَنُوْنَ", "اَلدُّنْيَا", "بُنْيَانٌ", "قِنْوَانٌ", "صِنْوَانٌ", "بُنْيَانَهٗ", "بُنْيَانًا", "اِنْ نَّقُوْلُ", "مِنْ نَّارٍ", "شَيْءٍ نُّكُرٍ", "مِنْ مَّاءٍ", "مِنْ مِّثْلِهٖ", "خَيْرٌ مِّنْهُ",
-      "اَنْبِـُٔوْنِيْ ۢ", "مِنْۢ بَعْدِ", "مِنْۢ بَيْنِ الصُّلْبِ", "بِذَنْبِهِمْ ۢ", "مَنْۢ بَخِلَ", "اَمَدًا بَعِيْدًا ۢ", "كِرَامٍ بَرَرَةٍ ۢ", "سَمِيْعٌۢ بَصِيْرٌ", "عَلِيْمٌۢ بِذَاتِ الصُّدُوْرِ",
-      "مَجْرٖيهَا", "مَنْ ۜ رَاقٍ (سكتة)", "بَلْ ۜ رَانَ (سكتة)", "مِنْ مَّرْقَدِنَا ۜ هٰذَا (سكتة)",
-      "عَادَا نِ الْاُوْلٰى", "خَيْرَا نِ الْوَصِيَّةُ", "مَثَلَا نِ الْقَوْمُ", "لُمَزَةِ نِ الَّذِيْ", "قَدِيْرُ نِ الَّذِيْ",
-      "اِضْرِبْ بِّعَصَاكَ", "قَدْ دَّخَلُوْا", "اِذْ ذَّهَبَ", "وَاذْكُرْ رَّبَّكَ", "يَجْعَلْ لَّهٗ", "اَوْ وَّزَنُوْهُمْ", "يُدْرِكْكُّمُ", "فَلَا يُسْرِفْ فِّي الْقَتْلِ", "مَهَدْتُّ", "وَجَدْتُّمْ", "قَالَتْ طَّآئِفَةٌ", "اِذْ ظَّلَمُوْا", "اِذْ ظَّلَمْتُمْ", "اِرْكَبْ مَّعَنَا", "اَلَمْ نَخْلُقْكُّمْ", "مِنْ لَّدُنْهُ", "مِنْ رَّبِّكُمْ", "قُلْ رَّبِّ",
-      "ءَاِنَّا", "ءَاِذَا كُنَّا", "ءَاَنْتُمْ", "ءَاَلِدُ", "ءَاَنْذَرْتَهُمْ", "ءَاَرْبَابٌ", "قَدْ اَفْلَحَ", "وَالْاَرْضَ", "وَمَنْ اَظْلَمُ", "مِنْ اَنْفُسِهِمْ", "اِنْ اَجْرِيَ", "اَقْرَرْتُمْ", "اَرْسٰهَا", "اَصْحٰبُ الْجَنَّةِ", "اَللّٰهُ الصَّمَدُ",
-      "جِبَاهُهُمْ", "وُجُوْهُهُمْ", "فَطُبِعَ عَلٰى", "لَآ اُضِيْعُ عَمَلَ", "بِمُزَحْزِحِهٖ", "سَبِّحْهُ", "وَمَا قَدَرُوا اللّٰهَ حَقَّ قَدْرِهٖ", "اِنَّ اللّٰهَ عَهِدَ اِلَيْنَا", "لَا جُنَاحَ عَلَيْكُمْ", "زُحْزِحَ عَنِ النَّارِ", "اَللّٰهُ اَحَدٌ", "اَلَمْ اَعْهَدْ", "اَعُوْذُ", "فَاصْفَحْ عَنْهُمْ", "فَاعِلِيْنَ", "عَلٰى عَقِبَيْهِ", "لَفِيْ عِلِّيِّيْنَ", "عَابِدٌ", "حَافِظٌ", "عَاهَدَ", "جُوْعٍ", "سُوْٓءٍ", "فَعَّالٌ", "وَهَّاجًا",
-      "اَلَيْسَ الصُّبْحُ", "مِيْرَاثُ السَّمٰوٰتِ", "عَزِيْزٌ ذُو انْتِقَامٍ", "اِذِ الظّٰلِمُوْنَ", "مُتَطَهِّرِيْنَ", "مَبْسُوْطَتٰنِ", "نَجْزِي الظّٰلِمِيْنَ", "اَوَعَظْتَ", "اَفَضْتُمْ", "فَمَنِ اضْطُرَّ", "يَعَضُّ الظَّالِمُ", "اَنْقَضَ ظَهْرَكَ",
-      "اَذَلَّ", "فَطَلَّ", "عَدُوٌّ", "مُسْتَمِرٌّ", "وَالْمُعْتَرَّ", "مَفَرٌّ", "اَيْدِيَهُنَّ", "عَلَيْهِنَّ", "صَوَآفَّ", "يُصَلُّوْنَ عَلَى النَّبِيِّ",
-      "نَخْلٍ خَاوِيَةٍ", "نَارًا حَامِيَةً", "كُتُبٌ قَيِّمَةٌ", "وَجَنّٰتٍ اَلْفَافًا", "هُدًى", "نِسَآءً", "اَعْطَيْنٰكَ الْكَوْثَرَ", "لَيْلَةُ الْقَدْرِ", "قُلْ هُوَ اللّٰهُ اَحَدٌ", "اَللّٰهُ الصَّمَدُ", "مِنْ مَّسَدٍ", "بِدَمٍ كَذِبٍ",
-      "وَالضُّحٰى", "وَالَّيْلِ اِذَا سَجٰى", "يُحْيٖ", "تَجَلّٰى", "كُتُبُهٗ", "رُسُلِهٖ",
-      "اَنْزَلْنَا", "قَالُوْا", "اِيْتُوْنِيْ", "فَانْصَبْ", "فَارْغَبْ", "لَمْ يَلِدْ",
-      "سَلٰمٌ عَلٰى اِبْرٰهِيْمَ", "غَاوٗنَ", "عَيْنَيْنِ", "وَاٰمَنَهُمْ مِنْ خَوْفٍ", "وَاِلَيْهِ مَتَابِ", "وَهُمْ مُهْتَدُوْنَ",
-      "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "اَلْحَمْدُ لِلّٰهِ الَّذِيْ بِنِعْمَتِهٖ تَتِمُّ الصّٰلِحٰتُ"
+      "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيْمِ","بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","اَللّٰهُمَّ","قَالُوا اللّٰهُمَّ","مِنَ اللّٰهِ","تَاللّٰهِ","بِاللّٰهِ","لِلّٰهِ","عَلَّمَ الْاِنْسَانَ","وَالَّيْلِ","زُلْزِلَتِ الْاَرْضُ زِلْزَالَهَا",
+      "عَمَّ","ثُمَّ","اُمَّةٍ","مُسَمًّى","فِي الْيَمِّ","مُزَّمِّلٌ","فَلَمَّا","لَكُمْ مِنْهُ","وَهُمْ مُهْتَدُوْنَ","وَلَكُمْ مَّا","اِلَيْكُمْ مُّرْسَلُوْنَ","يَعْتَصِمْ بِاللّٰهِ","تَرْمِيْهِمْ بِحِجَارَةٍ","كَفَرْتُمْ بِهٖ","فَدَمْدَمَ","اَلَمْ نَشْرَحْ",
+      "يَنْـَٔوْنَ","مَنْ اٰمَنَ","يَنْهَوْنَ","مَنْ هَاجَرَ","اَنْعَمْتَ","مِنْ عَلَقٍ","وَاَنْحَرْ","مَنْ حَرَّمَ","فَسَيُنْغِضُوْنَ","مِنْ غَيْرِكُمْ","وَالْمُنْخَنِقَةُ","لِمَنْ خَشِيَ",
+      "وَجَنّٰتٍ اَلْفَافًا","جُرُفٍ هَارٍ","وَسَلٰمٌ عَلَى الْمُرْسَلِيْنَ","نَارًا حَامِيَةً","اَجْرٌ غَيْرُ مَمْنُوْنٍ","نَخْلٍ خَاوِيَةٍ","مِنْ لَّدُنْهُ","مَنْ رَّحِمَ","مِنْ رَّبِّكُمْ","مَالًا لُّبَدًا","جَنّٰتٍ لَّهُمْ","زَبَدًا رَّابِيًا","فِيْ عِيْشَةٍ رَّاضِيَةٍ",
+      "اِنْ يَّنْصُرْكُمْ","وَاِنْ يُّرِيْدُوْا","اَفَمَنْ وَّعَدْنَا","مِنْ وَّالٍ","خَيْرًا يَّرَهٗ","شَرًّا يَّرَهٗ","اِلٰهٌ وَّاحِدٌ","مَالٌ وَّلَا بَنُوْنَ","اَلدُّنْيَا","بُنْيَانٌ","قِنْوَانٌ","صِنْوَانٌ","بُنْيَانَهٗ","بُنْيَانًا","اِنْ نَّقُوْلُ","مِنْ نَّارٍ","شَيْءٍ نُّكُرٍ","مِنْ مَّاءٍ","مِنْ مِّثْلِهٖ","خَيْرٌ مِّنْهُ",
+      "اَنْبِـُٔوْنِيْ ۢ","مِنْۢ بَعْدِ","مِنْۢ بَيْنِ الصُّلْبِ","بِذَنْبِهِمْ ۢ","مَنْۢ بَخِلَ","اَمَدًا بَعِيْدًا ۢ","كِرَامٍ بَرَرَةٍ ۢ","سَمِيْعٌۢ بَصِيْرٌ","عَلِيْمٌۢ بِذَاتِ الصُّدُوْرِ",
+      "مَجْرٖيهَا","مَنْ ۜ رَاقٍ (سكتة)","بَلْ ۜ رَانَ (سكتة)","مِنْ مَّرْقَدِنَا ۜ هٰذَا (سكتة)",
+      "عَادَا نِ الْاُوْلٰى","خَيْرَا نِ الْوَصِيَّةُ","مَثَلَا نِ الْقَوْمُ","لُمَزَةِ نِ الَّذِيْ","قَدِيْرُ نِ الَّذِيْ",
+      "اِضْرِبْ بِّعَصَاكَ","قَدْ دَّخَلُوْا","اِذْ ذَّهَبَ","وَاذْكُرْ رَّبَّكَ","يَجْعَلْ لَّهٗ","اَوْ وَّزَنُوْهُمْ","يُدْرِكْكُّمُ","فَلَا يُسْرِفْ فِّي الْقَتْلِ","مَهَدْتُّ","وَجَدْتُّمْ","قَالَتْ طَّآئِفَةٌ","اِذْ ظَّلَمُوْا","اِذْ ظَّلَمْتُمْ","اِرْكَبْ مَّعَنَا","اَلَمْ نَخْلُقْكُّمْ","مِنْ لَّدُنْهُ","مِنْ رَّبِّكُمْ","قُلْ رَّبِّ",
+      "ءَاِنَّا","ءَاِذَا كُنَّا","ءَاَنْتُمْ","ءَاَلِدُ","ءَاَنْذَرْتَهُمْ","ءَاَرْبَابٌ","قَدْ اَفْلَحَ","وَالْاَرْضَ","وَمَنْ اَظْلَمُ","مِنْ اَنْفُسِهِمْ","اِنْ اَجْرِيَ","اَقْرَرْتُمْ","اَرْسٰهَا","اَصْحٰبُ الْجَنَّةِ","اَللّٰهُ الصَّمَدُ",
+      "جِبَاهُهُمْ","وُجُوْهُهُمْ","فَطُبِعَ عَلٰى","لَآ اُضِيْعُ عَمَلَ","بِمُزَحْزِحِهٖ","سَبِّحْهُ","وَمَا قَدَرُوا اللّٰهَ حَقَّ قَدْرِهٖ","اِنَّ اللّٰهَ عَهِدَ اِلَيْنَا","لَا جُنَاحَ عَلَيْكُمْ","زُحْزِحَ عَنِ النَّارِ","اَللّٰهُ اَحَدٌ","اَلَمْ اَعْهَدْ","اَعُوْذُ","فَاصْفَحْ عَنْهُمْ","فَاعِلِيْنَ","عَلٰى عَقِبَيْهِ","لَفِيْ عِلِّيِّيْنَ","عَابِدٌ","حَافِظٌ","عَاهَدَ","جُوْعٍ","سُوْٓءٍ","فَعَّالٌ","وَهَّاجًا",
+      "اَلَيْسَ الصُّبْحُ","مِيْرَاثُ السَّمٰوٰتِ","عَزِيْزٌ ذُو انْتِقَامٍ","اِذِ الظّٰلِمُوْنَ","مُتَطَهِّرِيْنَ","مَبْسُوْطَتٰنِ","نَجْزِي الظّٰلِمِيْنَ","اَوَعَظْتَ","اَفَضْتُمْ","فَمَنِ اضْطُرَّ","يَعَضُّ الظَّالِمُ","اَنْقَضَ ظَهْرَكَ",
+      "اَذَلَّ","فَطَلَّ","عَدُوٌّ","مُسْتَمِرٌّ","وَالْمُعْتَرَّ","مَفَرٌّ","اَيْدِيَهُنَّ","عَلَيْهِنَّ","صَوَآفَّ","يُصَلُّوْنَ عَلَى النَّبِيِّ",
+      "نَخْلٍ خَاوِيَةٍ","نَارًا حَامِيَةً","كُتُبٌ قَيِّمَةٌ","وَجَنّٰتٍ اَلْفَافًا","هُدًى","نِسَآءً","اَعْطَيْنٰكَ الْكَوْثَرَ","لَيْلَةُ الْقَدْرِ","قُلْ هُوَ اللّٰهُ اَحَدٌ","اَللّٰهُ الصَّمَدُ","مِنْ مَّسَدٍ","بِدَمٍ كَذِبٍ",
+      "وَالضُّحٰى","وَالَّيْلِ اِذَا سَجٰى","يُحْيٖ","تَجَلّٰى","كُتُبُهٗ","رُسُلِهٖ",
+      "اَنْزَلْنَا","قَالُوْا","اِيْتُوْنِيْ","فَانْصَبْ","فَارْغَبْ","لَمْ يَلِدْ",
+      "سَلٰمٌ عَلٰى اِبْرٰهِيْمَ","غَاوٗنَ","عَيْنَيْنِ","وَاٰمَنَهُمْ مِنْ خَوْفٍ","وَاِلَيْهِ مَتَابِ","وَهُمْ مُهْتَدُوْنَ",
+      "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ","اَلْحَمْدُ لِلّٰهِ الَّذِيْ بِنِعْمَتِهٖ تَتِمُّ الصّٰلِحٰتُ"
     ], test: [] }
   ];
   qaidaBook[19].test = qaidaBook[19].read;
-     // Pakistani Qaida Font (Lateef) aur Nastaliq Font load karna
-  (function loadQaidaFonts() {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://' + ['fonts', 'googleapis', 'com'].join('.') + '/css2?family=Lateef:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap';
-    document.head.appendChild(link);
-  })();
+  function fixHaa(str) {
+    let s = str.replace(/[ہھ]/g, "ه");
+    s = s.replace(/اَنْبِـُٔوْنِيْ ۢ/g, 'اَنْ<span class="mini-meem">م</span>بِـُٔوْنِيْ');
+    s = s.replace(/مِنْۢ بَعْدِ/g, 'مِنْ<span class="mini-meem">م</span> بَعْدِ');
+    s = s.replace(/مِنْۢ بَيْنِ/g, 'مِنْ<span class="mini-meem">م</span> بَيْنِ');
+    s = s.replace(/بِذَنْبِهِمْ ۢ/g, 'بِذَنْ<span class="mini-meem">م</span>بِهِمْ');
+    s = s.replace(/مَنْۢ بَخِلَ/g, 'مَنْ<span class="mini-meem">م</span> بَخِلَ');
+    s = s.replace(/اَمَدًا بَعِيْدًا ۢ/g, 'اَمَدًا<span class="mini-meem">م</span> بَعِيْدًا');
+    s = s.replace(/كِرَامٍ بَرَرَةٍ ۢ/g, 'كِرَامٍ<span class="mini-meem">م</span> بَرَرَةٍ');
+    s = s.replace(/سَمِيْعٌۢ بَصِيْرٌ/g, 'سَمِيْعٌ<span class="mini-meem">م</span> بَصِيْرٌ');
+    s = s.replace(/عَلِيْمٌۢ بِذَاتِ/g, 'عَلِيْمٌ<span class="mini-meem">م</span> بِذَاتِ');
+    s = s.replace(/ نِ /g, ' <span class="mini-noon">نِ</span> ');
+    s = s.replace(/ ۜ ([^ ]+) \(سكتة\)/g, '<span class="mini-sakta">سکتہ</span> $1');
+    return s;
+  }
 
-  // Bacchon ke liye khushi ki celebration awaaz (Victory Tune)
   function playVictoryTune() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -185,22 +175,172 @@
     } catch (e) {}
   }
 
-    // Tamam Urdu 'ہ' ko asli Arabic do-aankhon wali 'ه' mein badalne ka function
-      function fixHaa(str) {
-    let s = str.replace(/[ہھ]/g, "ه");
-    // 1. Iqlab ka chota Meem (Noon sakin ya Tanween ke baad Ba aane par)
-    s = s.replace(/اَنْبِـُٔوْنِيْ ۢ/g, 'اَنْ<span class="mini-meem">م</span>بِـُٔوْنِيْ');
-    s = s.replace(/مِنْۢ بَعْدِ/g, 'مِنْ<span class="mini-meem">م</span> بَعْدِ');
-    s = s.replace(/مِنْۢ بَيْنِ/g, 'مِنْ<span class="mini-meem">م</span> بَيْنِ');
-    s = s.replace(/بِذَنْبِهِمْ ۢ/g, 'بِذَنْ<span class="mini-meem">م</span>بِهِمْ');
-    s = s.replace(/مَنْۢ بَخِلَ/g, 'مَنْ<span class="mini-meem">م</span> بَخِلَ');
-    s = s.replace(/اَمَدًا بَعِيْدًا ۢ/g, 'اَمَدًا<span class="mini-meem">م</span> بَعِيْدًا');
-    s = s.replace(/كِرَامٍ بَرَرَةٍ ۢ/g, 'كِرَامٍ<span class="mini-meem">م</span> بَرَرَةٍ');
-    s = s.replace(/سَمِيْعٌۢ بَصِيْرٌ/g, 'سَمِيْعٌ<span class="mini-meem">م</span> بَصِيْرٌ');
-    s = s.replace(/عَلِيْمٌۢ بِذَاتِ/g, 'عَلِيْمٌ<span class="mini-meem">م</span> بِذَاتِ');
-    // 2. Chota Noon-e-Qutni
-    s = s.replace(/ نِ /g, ' <span class="mini-noon">نِ</span> ');
-    // 3. Chota Sakta
-    s = s.replace(/ ۜ ([^ ]+) \(سكتة\)/g, '<span class="mini-sakta">سکتہ</span> $1');
-    return s;
+  const rSel = document.getElementById('readTakhtiSelect');
+  const chkBox = document.getElementById('checkboxContainer');
+
+  qaidaBook.forEach(t => {
+    rSel.add(new Option(`${t.title} (کل خانے: ${t.read.length})`, t.id));
+    let lbl = document.createElement('label');
+    lbl.className = 'chk-item';
+    lbl.innerHTML = `<input type="checkbox" value="${t.id}" onchange="updateSelectionCount()"> ${t.title} (${t.test.length} الفاظ)`;
+    chkBox.appendChild(lbl);
+  });
+
+  function switchTab(mode) {
+    document.getElementById('tabRead').classList.toggle('active', mode === 'read');
+    document.getElementById('tabTest').classList.toggle('active', mode === 'test');
+    document.getElementById('readSection').style.display = mode === 'read' ? 'block' : 'none';
+    document.getElementById('testSetupSection').style.display = mode === 'test' ? 'block' : 'none';
+    document.getElementById('testRunSection').style.display = 'none';
+    document.getElementById('resultSection').style.display = 'none';
   }
+
+  function renderReadGrid() {
+    const tObj = qaidaBook.find(x => x.id == rSel.value);
+    document.getElementById('readCountBadge').innerText = `کل الفاظ / مثالیں: ${tObj.read.length}`;
+    document.getElementById('readGrid').innerHTML = tObj.read.map(w => {
+      let cleanWord = fixHaa(w);
+      let plainLen = w.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "").length;
+      let cls = "grid-cell";
+      if (plainLen > 12 || w.split(" ").length >= 3) {
+        cls += " wide-full";
+      } else if (plainLen > 6 || w.includes(" ")) {
+        cls += " wide-2";
+      }
+      return `<div class="${cls}">${cleanWord}</div>`;
+    }).join("");
+  }
+  renderReadGrid();
+
+  function getSelectedTestWords() {
+    let combined = [];
+    document.querySelectorAll('#checkboxContainer input:checked').forEach(cb => {
+      const tObj = qaidaBook.find(x => x.id == cb.value);
+      if (tObj) combined = combined.concat(tObj.test);
+    });
+    return combined;
+  }
+
+  function enforceLimits() {
+    const total = getSelectedTestWords().length;
+    const sInp = document.getElementById('startWord');
+    const eInp = document.getElementById('endWord');
+    const cInp = document.getElementById('wordCount');
+
+    if (total === 0) { sInp.value = 0; eInp.value = 0; cInp.value = 0; return; }
+    if (parseInt(sInp.value) > total) sInp.value = total;
+    if (parseInt(sInp.value) < 1) sInp.value = 1;
+    if (parseInt(eInp.value) > total) eInp.value = total;
+    if (parseInt(eInp.value) < parseInt(sInp.value)) eInp.value = sInp.value;
+
+    let availableInRange = parseInt(eInp.value) - parseInt(sInp.value) + 1;
+    if (parseInt(cInp.value) > availableInRange) cInp.value = availableInRange;
+    if (parseInt(cInp.value) < 1) cInp.value = 1;
+  }
+
+  document.getElementById('startWord').addEventListener('change', enforceLimits);
+  document.getElementById('endWord').addEventListener('change', enforceLimits);
+  document.getElementById('wordCount').addEventListener('change', enforceLimits);
+
+  function updateSelectionCount() {
+    const total = getSelectedTestWords().length;
+    const sInp = document.getElementById('startWord');
+    const eInp = document.getElementById('endWord');
+    const cInp = document.getElementById('wordCount');
+
+    document.getElementById('totalSelectedInfo').innerText = `منتخب شدہ کل الفاظ: ${total}`;
+    sInp.max = total; eInp.max = total; cInp.max = total;
+    sInp.value = total > 0 ? 1 : 0;
+    eInp.value = total;
+    cInp.value = Math.min(10, total);
+  }
+
+  let testWords = [], currentIndex = 0, correctCount = 0, wrongWords = [];
+
+  function startTest() {
+    const allWords = getSelectedTestWords();
+    if (allWords.length === 0) { alert("براہِ کرم کم از کم ایک تختی پر ٹک (✔) لگائیں!"); return; }
+    enforceLimits();
+
+    let start = parseInt(document.getElementById('startWord').value);
+    let end = parseInt(document.getElementById('endWord').value);
+    let count = parseInt(document.getElementById('wordCount').value);
+
+    let sliced = allWords.slice(start - 1, end);
+    for (let i = sliced.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sliced[i], sliced[j]] = [sliced[j], sliced[i]];
+    }
+
+    testWords = sliced.slice(0, count);
+    currentIndex = 0; correctCount = 0; wrongWords = [];
+    document.getElementById('testSetupSection').style.display = 'none';
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('testRunSection').style.display = 'block';
+    showCurrentWord();
+  }
+
+  function showCurrentWord() {
+    document.getElementById('progressText').innerText = `لفظ ${currentIndex + 1} / ${testWords.length}`;
+    let rawW = testWords[currentIndex];
+    const disp = document.getElementById('currentWord');
+    disp.style.fontSize = rawW.length > 18 ? "36px" : (rawW.length > 10 ? "46px" : "60px");
+    disp.innerHTML = fixHaa(rawW);
+  }
+
+  function markWord(isCorrect) {
+    if (isCorrect) correctCount++;
+    else wrongWords.push(fixHaa(testWords[currentIndex]));
+    currentIndex++;
+    if (currentIndex < testWords.length) showCurrentWord();
+    else showResults();
+  }
+
+  function showResults() {
+    document.getElementById('testRunSection').style.display = 'none';
+    document.getElementById('resultSection').style.display = 'block';
+    playVictoryTune();
+
+    const pct = Math.round((correctCount / testWords.length) * 100);
+    let emoji = "🏆", grade = "EXCELLENT!", urduMsg = "ماشاءاللہ! کمال کر دیا!", stars = "⭐⭐⭐";
+    if (pct < 90 && pct >= 70) {
+      emoji = "🥳"; grade = "WELL DONE!"; urduMsg = "شاباش! بہت خوب پڑھا!"; stars = "⭐⭐";
+    } else if (pct < 70 && pct >= 50) {
+      emoji = "😊"; grade = "GOOD JOB!"; urduMsg = "اچھا پڑھا! مزید محنت کریں!"; stars = "⭐";
+    } else if (pct < 50) {
+      emoji = "🌟"; grade = "KEEP TRYING!"; urduMsg = "کوئی بات نہیں، دوبارہ مشق کریں!"; stars = "✨";
+    }
+
+    let overlay = document.getElementById('kidsPopup');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'kidsPopup';
+      overlay.className = 'popup-overlay';
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML = `
+      <div class="popup-card">
+        <div class="cartoon-emoji">${emoji}</div>
+        <div class="grade-title">${grade}</div>
+        <div class="stars-row">${stars}</div>
+        <div style="font-size:18px; font-weight:bold; color:#198754; margin-bottom:8px;">${urduMsg}</div>
+        <div style="font-size:16px; font-weight:bold; color:#333; margin-bottom:15px;">صحیح: ${correctCount} / ${testWords.length}</div>
+        <button class="btn-green action" onclick="document.getElementById('kidsPopup').style.display='none'">🎉 رزلٹ دیکھیں</button>
+      </div>
+    `;
+    overlay.style.display = 'flex';
+
+    document.getElementById('scoreSummary').innerText = `کل الفاظ: ${testWords.length} | صحیح: ${correctCount} | غلط: ${wrongWords.length}`;
+    document.getElementById('mistakesList').innerHTML = wrongWords.length > 0
+      ? "غلط پڑھے گئے الفاظ:<br>" + wrongWords.join(" ، ")
+      : "<span style='color:#198754;'>ماشاءاللہ! تمام الفاظ بالکل صحیح پڑھے! 🎉</span>";
+  }
+
+  function resetToSetup() {
+    document.getElementById('testRunSection').style.display = 'none';
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('testSetupSection').style.display = 'block';
+  }
+</script>
+</body>
+</html>
