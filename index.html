@@ -69,15 +69,6 @@
   <div id="readSection" class="card">
     <label>تختی منتخب کریں (1 تا 20):</label>
     <select id="readTakhtiSelect" onchange="renderReadGrid()"></select>
-    <button id="editToggleBtn" class="btn-edit-toggle action" onclick="toggleEditMode()">✏️ الفاظ ٹھیک کریں / نیا لفظ شامل کریں</button>
-    <div id="editPanel" class="edit-panel">
-      <label style="margin-top:0;">نیا لفظ یا مثال لکھ کر شامل کریں:</label>
-      <input type="text" id="newWordInput" class="arabic-input" placeholder="عربی لفظ یہاں لکھیں...">
-      <div class="row">
-        <div><button class="btn-green action" onclick="addNewWord()">➕ نیا لفظ شامل کریں</button></div>
-        <div><button class="btn-red action" onclick="resetCustomData()">🔄 اصل قاعدہ بحال کریں</button></div>
-      </div>
-    </div>
     <div id="readCountBadge" class="badge" style="margin-top:5px;"></div>
     <div id="readGrid" class="grid-read"></div>
   </div>
